@@ -1,0 +1,134 @@
+.sectionTodo{
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #232526, #414345);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.container::before{
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 100%;
+  background: rgba(255,255,255,0.05);
+  top: 0;
+  left: -120%;
+  transform: skewX(-25deg);
+  transition: 0.5s;
+}
+
+.container:hover::before{
+  left: 120%;
+}
+
+.container:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+}
+
+.heading{
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  word-break: break-word;
+  flex: 1;
+  margin-right: 20px;
+  letter-spacing: 0.5px;
+}
+
+.editButton,
+.deleteButton{
+  padding: 10px 18px;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+  text-transform: uppercase;
+}
+
+.editButton{
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+  color: #222;
+  box-shadow: 0 5px 15px rgba(255,210,0,0.3);
+}
+
+.editButton:hover{
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(255,210,0,0.5);
+}
+
+.deleteButton{
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+  color: white;
+  box-shadow: 0 5px 15px rgba(255,75,43,0.3);
+}
+
+.deleteButton:hover{
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(255,75,43,0.5);
+}
+
+.editButton:active,
+.deleteButton:active{
+  transform: scale(0.95);
+}
+
+.paraTodo{
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  color: #555;
+  margin-top: 50px;
+  letter-spacing: 1px;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px){
+  .container{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .heading{
+    font-size: 18px;
+    margin-right: 0;
+  }
+
+  .editButton,
+  .deleteButton{
+    width: 100%;
+    margin-left: 0;
+  }
+}
